@@ -1,0 +1,18 @@
+# استخدم صورة Python كأساس
+FROM python:3.9-slim
+
+# ثبت FFmpeg، فهو ضروري لدمج الفيديو والصوت
+RUN apt-get update && apt-get install -y ffmpeg
+
+# انسخ ملفات التطبيق
+COPY . /app
+WORKDIR /app
+
+# ثبت حزم Python من ملف requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# عرّف المنفذ الذي سيستمع إليه التطبيق
+EXPOSE 8080
+
+# أمر التشغيل الأساسي
+CMD ["gunicorn", "--bind", "0.0.0.0:8080", "app:app"]
